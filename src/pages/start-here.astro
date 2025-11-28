@@ -1,0 +1,293 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Start Here">
+  <!-- Page Title -->
+  <section class="page-header">
+    <div class="page-container">
+      <h1>Who is IVE?</h1>
+      <p class="intro-text">
+        IVE is a six-member K-pop group under Starship Entertainment. They debuted on December 1, 2021 with a confident and elegant image, combining strong performances with catchy pop melodies.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 1: Why People Love IVE -->
+  <section id="why-ive" class="section">
+    <div class="page-container">
+      <h2>What Makes IVE Unique?</h2>
+      <p class="section-desc">IVE has become one of the most influential K-pop girl groups, known for a clear identity and impressive performances.</p>
+
+      <div class="unique-cards">
+        <div class="glass-card unique-card">
+          <h3>Defined Group Identity</h3>
+          <p>Their concepts focus on elegance, confidence, and self-assurance, leaving a strong impression from debut onward.</p>
+        </div>
+        <div class="glass-card unique-card">
+          <h3>Strong Performances</h3>
+          <p>IVE delivers powerful live vocals and polished stage presence that capture attention instantly.</p>
+        </div>
+        <div class="glass-card unique-card">
+          <h3>Hit-Driven Discography</h3>
+          <p>Every release highlights distinct melodies and hooks that quickly resonate with listeners worldwide.</p>
+        </div>
+        <div class="glass-card unique-card">
+          <h3>Individual Charisma</h3>
+          <p>Each member has a unique personality, style, and strength that fans can easily connect with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Recommended Songs -->
+  <section id="recommended-songs" class="section">
+    <div class="page-container">
+      <h2>Recommended Songs</h2>
+      <p class="section-desc">Start with these highlights that best represent IVE's sound and style.</p>
+
+      <div class="songs-list">
+        <div class="glass-card song-card">
+          <h3>ELEVEN</h3>
+          <p>The debut song that introduced IVE’s confident image.</p>
+          <a href="#" class="link">Watch Video</a>
+        </div>
+
+        <div class="glass-card song-card">
+          <h3>LOVE DIVE</h3>
+          <p>A viral hit known for its iconic choreography and elegant vibe.</p>
+          <a href="#" class="link">Watch Video</a>
+        </div>
+
+        <div class="glass-card song-card">
+          <h3>After LIKE</h3>
+          <p>An energetic pop track with strong dance appeal.</p>
+          <a href="#" class="link">Watch Video</a>
+        </div>
+
+        <div class="glass-card song-card">
+          <h3>I AM</h3>
+          <p>A powerful performance track with a message of self-assurance.</p>
+          <a href="#" class="link">Watch Video</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Must-Watch Performances -->
+  <section id="must-watch" class="section">
+    <div class="page-container">
+      <h2>Performances to Watch</h2>
+      <p class="section-desc">These stages show the best of IVE on stage.</p>
+
+      <div class="glass-card performance-card">
+        <ul class="performance-list">
+          <li><strong>LOVE DIVE</strong> — Music show performance highlighting vocals and formation.</li>
+          <li><strong>I AM</strong> — Comeback stage with strong live presence and styling.</li>
+          <li><strong>ELEVEN</strong> — Debut stage that shows their impactful start.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Path Forward CTA -->
+  <section id="next-steps" class="section">
+    <div class="page-container">
+      <h2>Next Steps</h2>
+      
+      <div class="next-grid">
+        <div class="glass-card next-card">
+          <h3>Meet the Members</h3>
+          <p>Learn about each member, their roles, and unique personalities.</p>
+          <a class="link-arrow" href="/members">View Members &rarr;</a>
+        </div>
+
+        <div class="glass-card next-card">
+          <h3>Explore the Music</h3>
+          <p>Browse all releases in one place, from debut onward.</p>
+          <a class="link-arrow" href="/discography">View Discography &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Spacing & Typography */
+  .page-header {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #ffffff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .intro-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .section-desc {
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  /* Unique Cards Grid */
+  .unique-cards {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .unique-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Songs List Grid */
+  .songs-list {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .song-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .song-card p {
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  /* Performance List */
+  .performance-card {
+    padding: 2rem;
+  }
+
+  .performance-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .performance-list li {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--color-text-muted);
+  }
+
+  .performance-list li::before {
+    content: '•';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+  
+  .performance-list li:last-child {
+    margin-bottom: 0;
+  }
+  
+  .performance-list strong {
+    color: #ffffff;
+  }
+
+  /* Next Steps Grid */
+  .next-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .next-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .next-card p {
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .link-arrow {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.2s ease;
+  }
+
+  .link-arrow:hover {
+    gap: 0.75rem;
+  }
+
+  /* Responsive Breakpoints */
+  @media (min-width: 640px) {
+    .unique-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .songs-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .unique-cards {
+      grid-template-columns: repeat(2, 1fr); /* 2x2 grid requested for desktop too, or 4 cols? Request said 2x2 grid */
+    }
+    .next-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

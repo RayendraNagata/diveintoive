@@ -1,0 +1,48 @@
+/* src/styles/tokens.css */
+:root {
+    /* Colors - Liquid Glass Theme */
+
+    /* Gradient Background Colors */
+    --color-bg-gradient-start: #e0e7ff;
+    --color-bg-gradient-mid: #f3e8ff;
+    --color-bg-gradient-end: #fce7f3;
+
+    /* Text Colors - High Contrast */
+    --color-text-main: #ffffff;
+    --color-text-muted: rgba(255, 255, 255, 0.85);
+    --color-text-light: #f9fafb;
+
+    --color-primary: #a5b4fc;
+    /* Lighter indigo for better contrast on dark bg */
+
+    /* Glass Effect Variables */
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.35);
+    --glass-blur: 22px;
+
+    /* Header specific */
+    --header-bg: rgba(255, 255, 255, 0.07);
+    --footer-bg: rgba(255, 255, 255, 0.15);
+
+    /* Fonts */
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark Mode Adjustments */
+        --color-bg-gradient-start: #1e1b4b;
+        --color-bg-gradient-mid: #2e1065;
+        --color-bg-gradient-end: #4a044e;
+
+        --color-text-main: #f3f4f6;
+        --color-text-muted: #d1d5db;
+
+        --glass-bg: rgba(0, 0, 0, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --header-bg: rgba(0, 0, 0, 0.2);
+        --footer-bg: rgba(0, 0, 0, 0.3);
+    }
+}

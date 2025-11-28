@@ -1,0 +1,184 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { releases } from '../../data/discography';
+---
+
+<MainLayout title="Discography">
+  <section class="page-header">
+    <div class="page-container">
+      <h1>Discography</h1>
+      <p class="intro-text">
+        Explore IVE’s musical journey, from their debut single to their latest chart-topping hits.
+      </p>
+    </div>
+  </section>
+
+  <section class="discography-list-section">
+    <div class="page-container">
+      <div class="releases-grid">
+        {releases.map((release) => (
+          <a href={`/discography/${release.id}`} class="glass-card release-card">
+            <div class="release-cover-wrapper">
+              {release.coverImage ? (
+                <img src={release.coverImage} alt={`${release.title} Cover`} class="release-cover" />
+              ) : (
+                <div class="placeholder-cover">
+                  <span class="placeholder-title">{release.title}</span>
+                </div>
+              )}
+            </div>
+            <div class="release-info">
+              <div class="release-header">
+                <h2>{release.title}</h2>
+                <span class="release-type">{release.type}</span>
+              </div>
+              <p class="release-date">{release.releaseDate}</p>
+              <p class="release-desc">{release.description}</p>
+              <span class="link-arrow">View Tracks &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-header {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #ffffff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .intro-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .discography-list-section {
+    padding-bottom: 4rem;
+  }
+
+  .releases-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .release-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .release-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+  }
+
+  .release-cover-wrapper {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .release-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .release-card:hover .release-cover {
+    transform: scale(1.05);
+  }
+
+  .placeholder-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .placeholder-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .release-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .release-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+  }
+
+  .release-header h2 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .release-type {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .release-date {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+    margin-bottom: 1rem;
+  }
+
+  .release-desc {
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .link-arrow {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.2s ease;
+  }
+
+  .release-card:hover .link-arrow {
+    gap: 0.75rem;
+  }
+</style>

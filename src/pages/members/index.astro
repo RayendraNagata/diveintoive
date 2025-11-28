@@ -1,0 +1,155 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { members } from '../../data/members';
+---
+
+<MainLayout title="Members">
+  <section class="page-header">
+    <div class="page-container">
+      <h1>Meet the Members</h1>
+      <p class="intro-text">
+        Get to know the six talented individuals who make up IVE. Each member brings their own unique color and charm to the group.
+      </p>
+    </div>
+  </section>
+
+  <section class="members-list-section">
+    <div class="page-container">
+      <div class="members-grid">
+        {members.map((member) => (
+          <a href={`/members/${member.id}`} class="glass-card member-card">
+            <div class="member-image-wrapper">
+              <img src={member.image} alt={member.stageName} class="member-img" />
+            </div>
+            <div class="member-info">
+              <div class="member-header">
+                <h2>{member.stageName}</h2>
+                <span class="member-native">{member.nativeName}</span>
+              </div>
+              <p class="member-role">{member.rolesSummary}</p>
+              <span class="link-arrow">View Profile &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-header {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #ffffff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .intro-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .members-list-section {
+    padding-bottom: 4rem;
+  }
+
+  .members-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .member-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0; /* Override default padding for full-width image */
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .member-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+  }
+
+  .member-image-wrapper {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .member-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .member-card:hover .member-img {
+    transform: scale(1.05);
+  }
+
+  .member-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .member-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+
+  .member-header h2 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .member-native {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+  }
+
+  .member-role {
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .link-arrow {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.2s ease;
+  }
+
+  .member-card:hover .link-arrow {
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .members-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

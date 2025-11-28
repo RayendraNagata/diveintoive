@@ -1,0 +1,179 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/start-here', label: 'Start Here' },
+  { href: '/members', label: 'Members' },
+  { href: '/discography', label: 'Discography' },
+];
+---
+
+<header class="header">
+  <div class="page-container header-content">
+    <a href="/" class="logo">Dive Into IVE</a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-link">{link.label}</a>
+      ))}
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+      <span class="hamburger"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobile-nav" class="mobile-nav">
+    {navLinks.map((link) => (
+      <a href={link.href} class="mobile-nav-link">{link.label}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !isExpanded ? 'true' : 'false');
+      mobileNav.classList.toggle('is-open');
+      menuToggle.classList.toggle('is-active');
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem; /* approx 64px */
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  /* Desktop Nav */
+  .desktop-nav {
+    display: none;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #ffffff;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-link:hover {
+    opacity: 0.85;
+    color: #ffffff;
+  }
+
+  @media (min-width: 768px) {
+    .desktop-nav {
+      display: flex;
+    }
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  /* Mobile Menu Toggle */
+  .menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #ffffff;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transition: transform 0.2s, top 0.2s;
+  }
+
+  .hamburger::before { top: -6px; }
+  .hamburger::after { top: 6px; }
+
+  /* Hamburger Animation State */
+  .menu-toggle.is-active .hamburger {
+    background: transparent;
+  }
+  .menu-toggle.is-active .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .menu-toggle.is-active .hamburger::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Mobile Nav Dropdown */
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: rgba(20, 20, 40, 0.9); /* Darker background for mobile menu readability */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+  }
+
+  .mobile-nav.is-open {
+    display: flex;
+  }
+
+  .mobile-nav-link {
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    border-left: 2px solid transparent;
+  }
+
+  .mobile-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--color-primary);
+  }
+</style>

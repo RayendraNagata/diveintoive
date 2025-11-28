@@ -1,0 +1,285 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { members } from '../../data/members';
+
+export function getStaticPaths() {
+  return members.map((member) => ({
+    params: { id: member.id },
+    props: { member },
+  }));
+}
+
+const { member } = Astro.props;
+---
+
+<MainLayout title={member.stageName}>
+  <div class="page-container profile-container">
+    <!-- Back Link -->
+    <a href="/members" class="back-link">&larr; Back to Members</a>
+
+    <div class="profile-grid">
+      <!-- Left Column: Image & Quick Stats -->
+      <div class="profile-sidebar">
+        <div class="glass-card profile-image-card">
+          <div class="image-wrapper">
+            <img src={member.image} alt={member.stageName} class="profile-img" />
+          </div>
+        </div>
+        
+        <div class="glass-card stats-card">
+          <div class="stat-item">
+            <span class="stat-label">Full Name</span>
+            <span class="stat-value">{member.fullName}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Native Name</span>
+            <span class="stat-value">{member.nativeName}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Birth Date</span>
+            <span class="stat-value">{member.birthDate}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Nationality</span>
+            <span class="stat-value">{member.nationality}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Content -->
+      <div class="profile-content">
+        <div class="glass-card content-card">
+          <header class="profile-header">
+            <h1>{member.stageName}</h1>
+            <div class="positions">
+              {member.positions.map((pos) => (
+                <span class="badge">{pos}</span>
+              ))}
+            </div>
+          </header>
+
+          <section class="about-section">
+            <h2>About</h2>
+            <p>{member.about}</p>
+          </section>
+
+          <section class="facts-section">
+            <h2>Fun Facts</h2>
+            <ul class="facts-list">
+              {member.funFacts.map((fact) => (
+                <li>{fact}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="clips-section">
+            <h2>Recommended Clips</h2>
+            <div class="clips-grid">
+              {member.recommendedClips.map((clip) => (
+                <div class="clip-item">
+                  <h4>{clip.title}</h4>
+                  <p>{clip.description}</p>
+                  <a href={clip.url} class="clip-link">Watch Clip &rarr;</a>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .profile-container {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+
+  .profile-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar */
+  .profile-image-card {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .image-wrapper {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stats-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  /* Content */
+  .content-card {
+    padding: 2rem;
+  }
+
+  .profile-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #ffffff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .positions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+
+  .about-section p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  .facts-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .facts-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .facts-list li::before {
+    content: '•';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+
+  .clips-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .clip-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .clip-item h4 {
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .clip-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .clip-link {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .clip-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .clips-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .profile-grid {
+      grid-template-columns: 300px 1fr;
+    }
+    
+    .profile-sidebar {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+  }
+</style>
