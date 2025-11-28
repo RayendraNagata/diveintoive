@@ -112,7 +112,7 @@ const { member } = Astro.props;
   .profile-grid {
     display: grid;
     gap: 2rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: 300px 1fr;
   }
 
   /* Sidebar */
@@ -232,7 +232,13 @@ const { member } = Astro.props;
   .clips-grid {
     display: grid;
     gap: 1rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: 300px 1fr;
+  }
+
+  @media (max-width: 768px) {
+    .profile-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .clip-item {
