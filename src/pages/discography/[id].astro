@@ -34,12 +34,12 @@ const { release } = Astro.props;
         
         <div class="glass-card info-card">
           <div class="info-item">
-            <span class="info-label">Release Date</span>
-            <span class="info-value">{release.releaseDate}</span>
+            <span class="info-label">Release Type</span>
+            <span class="info-value">{release.type}</span>
           </div>
           <div class="info-item">
-            <span class="info-label">Type</span>
-            <span class="info-value">{release.type}</span>
+            <span class="info-label">Release Date</span>
+            <span class="info-value">{release.releaseDate}</span>
           </div>
         </div>
       </div>
@@ -47,9 +47,9 @@ const { release } = Astro.props;
       <!-- Right Column: Tracklist & Details -->
       <div class="release-content">
         <div class="glass-card content-card">
-          <header class="release-header">
+          <header class="release-header-detail">
             <h1>{release.title}</h1>
-            <p class="release-desc">{release.description}</p>
+            <p class="description">{release.description}</p>
           </header>
 
           <section class="tracklist-section">
@@ -57,10 +57,10 @@ const { release } = Astro.props;
             <div class="tracklist">
               {release.tracks.map((track, index) => (
                 <div class="track-item">
-                  <span class="track-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span class="track-number">{index + 1}</span>
                   <div class="track-info">
                     <span class="track-title">{track.title}</span>
-                    {track.type && <span class="track-type">{track.type}</span>}
+                    <span class="track-duration">{track.duration}</span>
                   </div>
                 </div>
               ))}
@@ -109,7 +109,6 @@ const { release } = Astro.props;
     background: rgba(0,0,0,0.2);
     border-radius: 8px;
     overflow: hidden;
-    position: relative;
   }
 
   .release-cover {
@@ -125,16 +124,16 @@ const { release } = Astro.props;
     align-items: center;
     justify-content: center;
     background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
-    padding: 1rem;
-    text-align: center;
   }
 
   .placeholder-title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     color: rgba(255,255,255,0.3);
     text-transform: uppercase;
+    text-align: center;
+    padding: 1rem;
   }
 
   .info-card {
@@ -168,25 +167,24 @@ const { release } = Astro.props;
     padding: 2rem;
   }
 
-  .release-header {
-    margin-bottom: 2.5rem;
+  .release-header-detail {
+    margin-bottom: 2rem;
     border-bottom: 1px solid rgba(255,255,255,0.1);
-    padding-bottom: 2rem;
+    padding-bottom: 1.5rem;
   }
 
   h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
     margin-bottom: 1rem;
     background: linear-gradient(to right, #ffffff, #a5b4fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .release-desc {
-    font-size: 1.1rem;
+  .description {
     color: var(--color-text-muted);
-    line-height: 1.6;
-    max-width: 800px;
+    line-height: 1.7;
+    font-size: 1.05rem;
   }
 
   h2 {
@@ -204,58 +202,38 @@ const { release } = Astro.props;
   .track-item {
     display: flex;
     align-items: center;
-    padding: 1rem;
-    background: rgba(255, 255, 255, 0.05);
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
     transition: background 0.2s;
   }
 
   .track-item:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
   }
 
   .track-number {
-    font-family: monospace;
+    font-family: var(--font-mono);
     color: var(--color-text-muted);
-    opacity: 0.5;
-    margin-right: 1.5rem;
-    font-size: 1.1rem;
+    width: 2rem;
+    font-size: 0.9rem;
   }
 
   .track-info {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
     flex: 1;
-    flex-wrap: wrap;
+    align-items: center;
   }
 
   .track-title {
     color: #ffffff;
     font-weight: 500;
-    font-size: 1.1rem;
   }
 
-  .track-type {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.5rem;
-    background: var(--color-primary);
-    color: white;
-    border-radius: 4px;
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  @media (min-width: 1024px) {
-    .release-grid {
-      grid-template-columns: 350px 1fr;
-    }
-    
-    .release-sidebar {
-      position: sticky;
-      top: 6rem;
-      align-self: start;
-    }
+  .track-duration {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
   }
 </style>
